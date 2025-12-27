@@ -1,0 +1,30 @@
+general:
+  device: auto
+  num_workers: 4
+  pin_memory: true
+
+logging:
+  log_dir: logs
+  log_level: info
+  save_checkpoints: true
+  checkpoint_dir: checkpoints
+  checkpoint_frequency: 1
+
+early_stopping:
+  enabled: true
+  monitor: val_loss
+  patience: 8
+  mode: min
+
+cross_validation:
+  enabled: false
+  num_folds: 5
+
+class_imbalance:
+  enabled: true
+  method: class_weights
+
+output:
+  save_predictions: true
+  save_metrics: true
+  results_dir: reports/results

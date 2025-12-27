@@ -1,0 +1,73 @@
+experiment:
+  name: multimodal_fusion_model
+  task: binary_classification
+
+data:
+  modality: multimodal
+
+  image:
+    image_dir: data/processed/images
+    image_size: [224, 224]
+    num_channels: 3
+    normalization: imagenet
+    augmentation:
+      horizontal_flip: true
+      rotation_degree: 10
+
+  tabular:
+    csv_path: data/processed/tabular_features.csv
+    target_column: label
+    numerical_features: auto
+    categorical_features: auto
+    normalization: standard
+    handle_missing: mean
+
+model:
+  image_encoder:
+    architecture: resnet50
+    pretrained: true
+    output_dim: 512
+    freeze_backbone: false
+
+  tabular_encoder:
+    architecture: mlp
+    input_dim: auto
+    hidden_dims: [128, 64]
+    dropout: 0.3
+    activation: relu
+    output_dim: 64
+
+  fusion:
+    type: late_fusion
+    fusion_dim: 576
+    fusion_hidden_dims: [256, 128]
+    dropout: 0.4
+
+training:
+  batch_size: 32
+  num_epochs: 40
+  optimizer: adam
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  loss_function: bce_with_logits
+  scheduler:
+    type: reduce_on_plateau
+    factor: 0.5
+    patience: 5
+
+evaluation:
+  metrics:
+    - roc_auc
+    - f1
+    - accuracy
+    - sensitivity
+    - specificity
+  threshold: 0.5
+
+explainability:
+  gradcam:
+    enabled: true
+    target_layer: layer4
+
+reproducibility:
+  seed: 42

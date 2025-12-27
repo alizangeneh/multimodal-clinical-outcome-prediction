@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Multimodal Deep Learning for Clinical Outcome Prediction"
+message: "If you use this software in your research, please cite it as below."
+authors:
+  - family-names: Zangeneh
+    given-names: Ali
+version: 0.1.0
+date-released: 2025-01-01
+url: https://github.com/alizangeneh/multimodal-clinical-outcome-prediction
+license: MIT

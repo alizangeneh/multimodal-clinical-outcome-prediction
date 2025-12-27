@@ -1,0 +1,19 @@
+name: multimodal-clinical-ml
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scikit-learn
+  - scipy
+  - matplotlib
+  - seaborn
+  - opencv
+  - scikit-image
+  - pyyaml
+  - pytorch
+  - torchvision
+  - tqdm
+  - pip

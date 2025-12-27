@@ -1,0 +1,46 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs & Outputs =====
+logs/
+*.log
+
+# ===== Data (never commit medical data) =====
+data/raw/
+data/processed/
+data/interim/
+
+# ===== Model artifacts =====
+checkpoints/
+models/
+*.pt
+*.pth
+*.ckpt
+
+# ===== Reports =====
+reports/figures/*.png
+reports/figures/*.jpg
+
+# ===== Environment =====

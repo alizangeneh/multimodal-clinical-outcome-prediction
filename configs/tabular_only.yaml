@@ -1,0 +1,45 @@
+experiment:
+  name: tabular_only_baseline
+  task: binary_classification
+
+data:
+  modality: tabular
+  tabular:
+    csv_path: data/processed/tabular_features.csv
+    target_column: label
+    numerical_features: auto
+    categorical_features: auto
+    normalization: standard
+    handle_missing: mean
+
+model:
+  tabular_encoder:
+    architecture: mlp
+    input_dim: auto
+    hidden_dims: [128, 64]
+    dropout: 0.3
+    activation: relu
+
+training:
+  batch_size: 64
+  num_epochs: 50
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  loss_function: bce_with_logits
+  scheduler:
+    type: step_lr
+    step_size: 15
+    gamma: 0.1
+
+evaluation:
+  metrics:
+    - roc_auc
+    - f1
+    - accuracy
+    - sensitivity
+    - specificity
+  threshold: 0.5
+
+reproducibility:
+  seed: 42

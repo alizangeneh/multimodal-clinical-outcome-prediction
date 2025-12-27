@@ -1,0 +1,3 @@
+sample_id,image_path,label,patient_id
+000201,data/processed/images/img_000201.png,1,P041
+000202,data/processed/images/img_000202.png,0,P042

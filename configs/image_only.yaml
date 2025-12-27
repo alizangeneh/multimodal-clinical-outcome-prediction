@@ -1,0 +1,47 @@
+experiment:
+  name: image_only_baseline
+  task: binary_classification
+
+data:
+  modality: image
+  image:
+    image_dir: data/processed/images
+    image_size: [224, 224]
+    num_channels: 3
+    normalization: imagenet
+    augmentation:
+      horizontal_flip: true
+      rotation_degree: 10
+      brightness: 0.1
+      contrast: 0.1
+
+model:
+  image_encoder:
+    architecture: resnet50
+    pretrained: true
+    output_dim: 512
+    freeze_backbone: false
+
+training:
+  batch_size: 32
+  num_epochs: 30
+  optimizer: adam
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  loss_function: bce_with_logits
+  scheduler:
+    type: reduce_on_plateau
+    factor: 0.5
+    patience: 5
+
+evaluation:
+  metrics:
+    - roc_auc
+    - f1
+    - accuracy
+    - sensitivity
+    - specificity
+  threshold: 0.5
+
+reproducibility:
+  seed: 42
